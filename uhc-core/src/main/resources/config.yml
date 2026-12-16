@@ -1,0 +1,78 @@
+# OpenAkiUHC configuration
+# Messages live in lang/<language>.yml (en, es). Add your own file and set its name here.
+language: en
+prefix: "&6&lUHC &8» &r"
+
+# Where players go after a game. Empty world = spawn of the main world. Set it in game with /uhc setlobby.
+lobby:
+  world: ""
+  x: 0.0
+  y: 0.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
+  gamemode: ADVENTURE
+
+# Values a new game starts with. The host can change them with /uhc set and /uhc scenario.
+defaults:
+  team: 1             # players per team (1 = free for all, up to 10)
+  border: 2000        # world side length at start (blocks)
+  duration: 60        # minutes until the border is fully closed (it starts closing at half time)
+  final-heal: 10      # minute of the Final Heal (0 = none)
+  grace: 15           # minutes without PvP
+  final-border: 200   # border side at the end
+  extra-ores: 2       # extra ore veins per chunk, mostly on cave walls (0 = vanilla, 3 = a lot)
+  cutclean: true
+  timber: false
+  hasty: false
+  fireless: false
+  nofall: false
+  double-ores: false
+  no-diamonds: false
+  natural-regen: false
+  potions: true       # only Strength I, Speed I, Healing II and Fire Resistance can be brewed
+  random-teams: false # nobody picks a team, everyone is placed at random
+
+game:
+  min-players: 2            # admins can start with fewer (testing)
+  reconnect-seconds: 180    # time to come back after a disconnect (0 = disconnect = out). Leaving in combat is always out
+  scatter-interval-ticks: 10  # one team is teleported every N ticks (higher = smoother on big games)
+  end-delay-seconds: 12     # time before the world closes after a win
+  death-chest: true         # loot goes into a chest with the head on top instead of dropping
+
+border:
+  # Sides the border goes through during the second half of the game; final-border is always the last one.
+  phases: [1500, 1000, 500]
+  pause-percent: 35   # part of every phase where the border waits before moving
+
+world:
+  allow-nether: false
+  apple-rate-percent: 4.0
+  fast-leaf-decay: true
+  sugar-cane-per-tree: 1
+  surface-monster-chance: 0.03
+  cave-monster-chance: 0.35
+  max-animals-per-chunk: 4
+
+golden-head:
+  regen-level: 2
+  regen-seconds: 8
+  absorption-seconds: 120
+  cooldown-ticks: 100
+
+sidebar:
+  enabled: true
+  title: "&6&lUHC"
+  footer: "&7play.yourserver.net"
+
+# Pregenerated maps. Make them with /uhc templates create <amount> (never on startup).
+# Each game copies one at random, so starting a game does not freeze the server.
+templates:
+  amount: 5               # default for /uhc templates create
+  pregenerate-radius: 320 # blocks from the centre already generated (players spawn inside it)
+  ocean-check-radius: 600 # radius checked for ocean
+  max-ocean: 0.10         # accepted ocean share in that radius (the centre is always dry)
+  attempts: 40            # seeds tried per map
+  chunks-at-once: 2       # raise to 4 on a strong server
+  pause-between-maps: 60  # seconds
+  min-tps: 18.5           # waits while the server is below this

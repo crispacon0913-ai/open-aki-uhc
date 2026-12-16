@@ -1,0 +1,20 @@
+name: OpenAkiUHC
+version: '${project.version}'
+main: com.akipvp.uhc.OpenAkiUhcPlugin
+api-version: '1.21'
+description: Open-source UHC for Paper
+website: https://github.com/crispacon0913-ai/open-aki-uhc
+authors: [OpenAkiUHC contributors]
+commands:
+  uhc:
+    description: Join, host and manage UHC games
+    usage: /uhc help
+permissions:
+  openuhc.host:
+    description: Open and host a UHC game
+    default: op
+  openuhc.admin:
+    description: Manage any game, templates, lobby and reload
+    default: op
+    children:
+      openuhc.host: true
