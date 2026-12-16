@@ -1,0 +1,207 @@
+# OpenAkiUHC messages (English). Colours: &a, &l... and hex &#RRGGBB. Placeholders: {name}.
+no-permission: "&cYou don't have permission to do that."
+only-players: "&cOnly players can use this."
+player-not-found: "&cPlayer &f{player} &cis not online."
+not-a-number: "&c'{value}' is not a number."
+usage: "&7Usage: &f{usage}"
+
+help:
+  player:
+    - "&6&lOpenAkiUHC"
+    - "&e/uhc join &7- join the open game (or watch it)"
+    - "&e/uhc leave &7- leave the game"
+    - "&e/uhc team [number|random] &7- pick a team / list teams"
+    - "&e/uhc info &7- current game and settings"
+  host:
+    - "&e/uhc create &7- open a game (you are the host)"
+    - "&e/uhc set <setting> <value> &7- change a setting"
+    - "&e/uhc scenario <name> [on|off] &7- toggle a scenario"
+    - "&e/uhc start &7| &e/uhc cancel"
+    - "&e/uhc add <player> [team] &7| &e/uhc revive <player>"
+    - "&e/uhc border <size> [seconds] &7- move the border now"
+  admin:
+    - "&e/uhc templates [list|create <amount>|stop] &7- pregenerated maps"
+    - "&e/uhc setlobby &7| &e/uhc reload"
+
+reason:
+  by: "cancelled by {player}"
+  host-left: "the host left"
+  host-quit: "the host disconnected"
+  nobody-online: "nobody is online"
+
+phase:
+  idle: "No game"
+  lobby: "Lobby"
+  generating: "Preparing map"
+  scattering: "Scattering"
+  playing: "Playing"
+  ending: "Ending"
+
+mode:
+  solo: "Free for all"
+  teams: "Teams of {size}"
+
+game:
+  already-open: "&cThere is already a game open."
+  opened: "&fA UHC hosted by &e{host} &fis open!"
+  join-button: "&a&l[Join]"
+  none-open: "&7There is no UHC open."
+  none-running: "&7There is no UHC running."
+  already-joined: "&7You are already signed up."
+  joined: "&e{player} &7joined the UHC (&f{count}&7)."
+  pick-team-hint: "&7Pick a team with &f/uhc team <1-{max}>&7, or wait to be placed at random."
+  left-list: "&e{player} &7left the list."
+  not-in: "&7You are not in the game."
+  cancelled: "&cUHC cancelled: {reason}."
+  added: "&e{player} &7was added by &f{by} &7(&f{count}&7)."
+  added-ingame: "&e{player} &7joins the game &8(added by {by})"
+  added-ingame-team: "&e{player} &7joins team &f{team} &8(added by {by})"
+  wait-scatter: "&7Wait until every team has been scattered, then try again."
+  already-playing: "&7{player} is already playing."
+  nobody: "&cNobody is signed up."
+  not-enough: "&cAt least &f{min} &cplayers are needed."
+  preparing-map: "&ePreparing the map..."
+  no-templates: "&eNo pregenerated maps ready, generating a new one (the server may freeze for a moment)..."
+  world-failed: "&cThe world could not be created."
+  scattering: "&eTeleporting teams one at a time so the server does not lag..."
+  started: "&6&lThe UHC begins! &7{who}. {heal}PvP in &f{grace} min&7."
+  started-solo: "{count} players, everyone for themselves"
+  started-teams: "{count} teams"
+  started-heal: "Final Heal in &f{minutes} min&7, "
+  final-heal: "&a&lFinal Heal! &7Everyone was healed."
+  pvp-on: "&c&lPvP is now enabled."
+  use-leave: "&cYou are playing the UHC. To give up use &f/uhc leave&c."
+  no-nether: "&cThere is no Nether in this UHC."
+
+team:
+  only-lobby: "&7Teams are picked in the lobby, before the game starts."
+  solo: "&7This UHC is free for all: there are no teams."
+  random-only: "&7The host set random teams: nobody picks."
+  join-first: "&7Join first: &f/uhc join"
+  random: "&7You will be placed at random."
+  full: "&cThat team is full."
+  picked: "&e{player} &7joined &fteam {team}&7."
+  list-header: "&6Teams &7(max {size} players):"
+  list-line: "&f#{team} &8({count}/{size}) &7{players}"
+
+settings:
+  only-lobby: "&7Settings can only change before the game starts."
+  unknown: "&cUnknown setting: {key}"
+  changed: "&7Setting &f{key} &7is now &e{value} &8({min}-{max})"
+  scenario-on: "&a{name} &7enabled."
+  scenario-off: "&c{name} &7disabled."
+  summary: "&f{mode} &8| &7Border &f{border} &8| &f{duration} min &8| &7PvP at &f{grace} min &8| &7Heal &f{heal} min &8| &e{scenarios}"
+
+scenario-names:
+  cutclean: "CutClean"
+  timber: "Timber"
+  hasty: "Hasty Boys"
+  fireless: "Fireless"
+  nofall: "NoFall"
+  double-ores: "Double Ores"
+  no-diamonds: "No Diamonds"
+  natural-regen: "Natural Regeneration"
+  potions: "Potions"
+  random-teams: "Random Teams"
+
+scenario:
+  potion-not-allowed: "&cThat potion is not allowed: only Strength I, Speed I, Healing II and Fire Resistance."
+  no-potions: "&cPotions are disabled in this UHC."
+
+border:
+  phase: "&c&lBorder phase {phase}/{phases}: &7it will shrink to &f{size} &7in &f{time}&7."
+  shrinking: "&c&lThe border is shrinking to &f{size} &7(slowly, {time})."
+  rescued: "&cThe border reached you! &7You were moved to the surface."
+  manual: "&c&lBorder &7set to &f{size} &7in &f{seconds}s &8({by})"
+  current: "&7Border: &f{size}"
+
+bar:
+  scatter: "&eScattering players: &f{percent}% &8({done}/{total})"
+  grace: "&aGrace &8| &7PvP in &f{time}"
+  pvp: "&ePvP &8| &7Border closes in &f{time}"
+  border: "&cBorder: &f{size}"
+  alive: " &8| &7Alive: &f{alive}"
+  alive-teams: " &8| &7Alive: &f{alive} &8| &7Teams: &f{teams}"
+
+title:
+  go: "&a&lGO!"
+  go-sub: "&7Good luck"
+  game: "&6&lUHC"
+  solo: "&7Free for all: everyone for themselves"
+  alone: "&7You are on your own"
+  with: "&7With: &f{players}"
+  end: "&6&lUHC over"
+
+death:
+  killed: "&c☠ &f{player} &7was killed by &f{killer} &8({remaining})"
+  died: "&c☠ &f{player} &7died &8({remaining})"
+  remaining-solo: "{count} left"
+  remaining-teams: "{count} teams left"
+  left: "&f{player} &7gave up."
+  left-map: "&f{player} &7left the map and is out."
+  combat-log: "&c☠ &f{player} &7disconnected in combat and is out."
+  timeout: "&c☠ &f{player} &7did not come back in time and is out."
+
+reconnect:
+  left: "&e{player} &7disconnected. They have &f{time} &7to come back."
+  back: "&a{player} &7is back in the game."
+  game-over: "&7Your UHC is over or you were eliminated. You were sent to the lobby."
+
+revive:
+  still-alive: "&7{player} is still alive."
+  done: "&a✚ &f{player} &7was revived by &f{by}"
+
+end:
+  nobody: "&7Nobody won."
+  winner-solo: "&7Winner: &#FFC23D&l{players}"
+  winner-team: "&7Team &f{team} &7won: &#FFC23D&l{players}"
+  top-kills: " &8| &7Most kills: &f{player} ({kills})"
+  broadcast: "&6&lThe UHC is over. {result}{top}"
+
+sidebar:
+  time: "&fTime: &e{time}"
+  final-heal: "&fFinal Heal: &a{value}"
+  pvp: "&fPvP: &c{value}"
+  pvp-active: "active"
+  done: "done"
+  border: "&fBorder: &b{size}"
+  border-closes: "&7closes in &f{time}"
+  border-manual: "&7manual border"
+  border-phase: "&7phase &f{phase}/{phases} &7to &f{size} &7(end &f{time}&7)"
+  border-final: "&cFinal border!"
+  alive: "&fAlive: &a{alive}"
+  teams: "&fTeams: &a{teams}"
+  kills: "&fKills: &e{kills}"
+  your-team: "&fYour team: &f#{team}"
+  spectating: "&7Spectating"
+
+golden-head:
+  name: "&6&lGolden Head"
+  lore:
+    - "&7Right click to eat:"
+    - "&aRegeneration II &7and &eAbsorption"
+  hint: "&7Surround a head with 8 gold ingots to make a &6Golden Head&7."
+  eaten: "&6You ate a golden head: &aRegeneration II &7and &eAbsorption"
+
+info:
+  header: "&7Phase: &f{phase} &8| &7Host: &f{host}"
+  registered: "&7Signed up: &f{count}"
+  alive: "&7Alive: &f{alive} &8| &7Teams: &f{teams}"
+
+admin:
+  lobby-set: "&aLobby set to your position."
+  reloaded: "&aConfig and messages reloaded."
+
+templates:
+  already-working: "&eAlready making templates (&f{name}&e), please wait."
+  all-ready: "&aAll templates are ready."
+  starting: "&eMaking &f{count} &etemplate maps, one by one. It pauses while a game runs or the server lags."
+  done: "&a&lTemplates ready."
+  seed-search: "&7Looking for a seed for &f{name}&7..."
+  no-seed: "&c{name}: no seed without ocean found in {attempts} attempts. Moving on."
+  generating: "&7{name}: seed &f{seed} &7(ocean {ocean}%, attempt {attempt}). Generating chunks..."
+  ready: "&a{name} ready."
+  progress: "&7{name}: {percent}%"
+  stopping: "&eTemplates will stop after the current map."
+  status: "&7Templates ready: &f{count}{working}"
+  working: " &8| &emaking {name}"
